@@ -18,6 +18,7 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     private const val PROP_BUILD_VERSION_INCREMENTAL = "ro.build.version.incremental"
     private const val PROP_DEVICE = "ro.lineage.device"
     private const val PROP_NEXT_DEVICE = "ro.updater.next_device"
+    private const val PROP_PERLEOS_BUILD_VERSION = "ro.perleos.build.version"
     private const val PROP_RELEASE_TYPE = "ro.lineage.releasetype"
     private const val PROP_UPDATER_ALLOW_DOWNGRADING = "lineage.updater.allow_downgrading"
     private const val PROP_UPDATER_URI = "lineage.updater.uri"
@@ -34,7 +35,10 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     val buildDateTimestamp: Long = SystemProperties.getLong(PROP_BUILD_DATE, 0)
 
     @JvmStatic
-    val buildVersion: String = SystemProperties.get(PROP_BUILD_VERSION, "")
+    val buildVersion: String = SystemProperties.get(
+        PROP_PERLEOS_BUILD_VERSION,
+        SystemProperties.get(PROP_BUILD_VERSION, ""),
+    )
 
     @JvmStatic
     val buildVersionIncremental: String = SystemProperties.get(PROP_BUILD_VERSION_INCREMENTAL, "")
